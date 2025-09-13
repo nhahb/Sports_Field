@@ -1,0 +1,142 @@
+<div class="booking-form-container">
+
+<div class="field-image-container mb-4">
+  <img src="{{facility.image}}" alt="Hình ảnh sân {{facility.name}}" class="img-fluid rounded-3 w-100"
+    style="max-height: 400px; object-fit: cover;">
+  <h4 class="text-center mt-3">{{facility.name}} - {{facility.location}}</h4>
+</div>
+
+ <form class="row g-3 needs-validation" method="POST" action="/user/booking/{{facility.idfacility}}" novalidate>
+    <input type="hidden" name="idfacility" value="{{facility.idfacility}}">
+    <div class="col-md-6">
+      <div class="form-floating">
+        <input type="text" class="form-control" id="name" name="name" 
+               placeholder=" " required>
+        <label for="name">
+          <i class="bi bi-person-fill me-2"></i>Họ và tên
+        </label>
+        <div class="invalid-feedback">
+          Vui lòng nhập họ tên
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="form-floating">
+        <select class="form-select" id="idfield" name="idfield" required>
+          <option value="" selected disabled>Chọn sân</option>
+          {{#each fields}}
+          <option value="{{this.idfield}}">{{this.idfield}}</option>
+          {{/each}}
+        </select>
+        <label for="idfield">
+          <i class="bi bi-geo-alt me-2"></i>Số sân
+        </label>
+      </div>
+    </div>
+
+<div class="col-md-6">
+  <fieldset class="border p-2 rounded">
+    <legend class="float-none w-auto px-2">Dịch vụ</legend>
+    {{#each services}}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" 
+               name="services[]" 
+               id="service-{{this.idservice}}" 
+               value="{{this.idservice}}">
+        <label class="form-check-label" for="service-{{this.idservice}}">
+          {{this.name}}
+        </label>
+      </div>
+    {{/each}}
+  </fieldset>
+</div>
+
+
+    <!-- Thông tin đặt phòng -->
+    <div class="col-md-6">
+      <div class="form-floating">
+        <input type="date" class="form-control" id="date" name="date" 
+               min="{{formatDate today 'yyyy-MM-dd'}}" required>
+        <label for="date">
+          <i class="bi bi-calendar-date me-2"></i>Ngày đặt
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="form-floating">
+        <select class="form-select" id="start_time" name="start_time" required>
+          <option value="" selected disabled>Chọn giờ bắt đầu</option>
+          {{#each timeSlots}}
+          <option value="{{this}}">{{this}}</option>
+          {{/each}}
+        </select>
+        <label for="start_time">
+          <i class="bi bi-clock me-2"></i>Giờ bắt đầu
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="form-floating">
+        <select class="form-select" id="end_time" name="end_time" required>
+          <option value="" selected disabled>Chọn giờ kết thúc</option>
+          {{#each timeSlots}}
+          <option value="{{this}}">{{this}}</option>
+          {{/each}}
+        </select>
+        <label for="end_time">
+          <i class="bi bi-clock-history me-2"></i>Giờ kết thúc
+        </label>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="form-floating">
+        <textarea class="form-control" id="comment" name="comment" 
+                  placeholder=" " style="height: 100px"></textarea>
+        <label for="comment">
+          <i class="bi bi-chat-left-text me-2"></i>Yêu cầu thêm
+        </label>
+      </div>
+    </div>
+
+    <!-- Nút submit -->
+    <div class="col-12 mt-3">
+      <button class="btn btn-primary w-100 py-3" type="submit">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        Xác nhận đặt sân
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Client-side validation
+  (function() {
+    'use strict'
+    
+    const forms = document.querySelectorAll('.needs-validation')
+    
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        
+        form.classList.add('was-validated')
+      }, false)
+    })
+    
+    document.getElementById('start_time').addEventListener('change', function() {
+      const endTimeSelect = document.getElementById('end_time')
+      const startTime = this.value
+      
+      Array.from(endTimeSelect.options).forEach(option => {
+        option.disabled = option.value && option.value <= startTime
+      })
+    })
+  })()
+</script>

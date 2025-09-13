@@ -1,0 +1,128 @@
+<div class="mt-4 container">
+
+    <!-- Nút hiển thị dự báo thời tiết -->
+    <div class="text-center mb-4">
+        <button class="btn btn-warning fw-bold" 
+                type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#weatherForecast" 
+                aria-expanded="false" 
+                aria-controls="weatherForecast">
+            <i class="bi bi-cloud-sun"></i> Xem dự báo thời tiết 3 ngày tới tại Hà Nội
+        </button>
+    </div>
+
+    <!-- Dự báo thời tiết -->
+    <div class="collapse" id="weatherForecast">
+        {{#if forecast}}
+        <div class="row">
+            {{#each forecast}}
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 small-card">
+                    <div class="card-body text-center">
+                        <h6 class="fw-bold text-dark">{{date}}</h6>
+                        <img src="{{icon}}" alt="{{condition}}" class="mb-2" style="width:50px;">
+                        <p class="mb-1 fw-semibold text-primary">{{avgtemp_c}}°C</p>
+                        <p class="text-muted mb-0">{{condition}}</p>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{else}}
+            <p class="text-center text-danger fw-semibold">Không thể lấy dữ liệu thời tiết.</p>
+        {{/if}}
+    </div>
+
+<!-- Phần gợi ý -->
+    {{#if recommendations}}
+    <div class="mt-5">
+        <h3 class="fw-bold mb-4 text-dark">Gợi ý cho bạn</h3>
+        <div class="row">
+            {{#each recommendations}}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 booking-card">
+                    <a href="/viewfield/{{this.idfacility}}">
+                        <img src="{{this.image}}" class="field-image" alt="{{this.name}}">
+                    </a>
+                    <div class="card-body text-center">
+                        <a href="/viewfield/{{this.idfacility}}" class="text-decoration-none text-dark">
+                            <h5 class="card-title fw-bold">{{this.name}}</h5>
+                        </a>
+                        <p class="card-text fw-bold text-primary mb-1">{{this.location}}</p>
+                        <p class="card-text text-success fw-semibold mb-2">
+                            Thời gian mở cửa: {{this.open_time}} - {{this.close_time}}
+                        </p>
+                        <div class="card-footer bg-transparent border-0">
+                            {{#if (eq ../user.role "admin")}}
+                                <a href="/user/viewfield/{{this.idfacility}}" class="btn btn-primary w-100">Xem sân</a>
+                            {{else}}
+                                {{#if (eq ../user.role "user")}}
+                                <a href="/user/viewfield/{{this.idfacility}}" class="btn btn-primary w-100">Xem sân</a>
+                                {{else}}
+                                <a href="/viewfield/{{this.idfacility}}" class="btn btn-primary w-100">Xem sân</a>
+                                {{/if}}
+                            {{/if}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+    {{/if}}
+
+    <!-- Danh sách cơ sở -->
+    <div class="mt-5">
+        <h3 class="fw-bold mb-4 text-dark">Danh sách cơ sở</h3>
+        <div class="row">
+            {{#each rows}}
+            <div class="col-lg-4 col-md-6 mb-4 facility-card {{#ifCond @index '>' 8}}hidden{{/ifCond}}">
+                <div class="card h-100 booking-card">
+                    <a href="/viewfield/{{this.idfacility}}">
+                        <img src="{{this.image}}" class="field-image" alt="{{this.name}}">
+                    </a>
+                    <div class="card-body text-center">
+                        <a href="/viewfield/{{this.idfacility}}" class="text-decoration-none text-dark">
+                            <h5 class="card-title fw-bold">{{this.name}}</h5>
+                        </a>
+                        <p class="card-text fw-bold text-primary mb-1">{{this.location}}</p>
+                        <p class="card-text text-success fw-semibold mb-2">
+                            Thời gian mở cửa: {{this.open_time}} - {{this.close_time}}
+                        </p>
+                        <div class="card-footer bg-transparent border-0">
+                            {{#if (eq ../user.role "admin")}}
+                                <a href="/admin/viewfield/{{this.idfacility}}" class="btn btn-primary w-100">Xem sân</a>
+                            {{else}}
+                                {{#if (eq ../user.role "user")}}
+                                <a href="/user/viewfield/{{this.idfacility}}" class="btn btn-primary w-100">Xem sân</a>
+                                {{else}}
+                                <a href="/viewfield/{{this.idfacility}}" class="btn btn-primary w-100">Xem sân</a>
+                                {{/if}}
+                            {{/if}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        <div class="text-center mt-3">
+  <button id="show-all" class="btn btn-primary">Xem tất cả</button>
+    </div>
+
+</div>
+
+<style>
+    .hidden {
+  display: none;
+}
+</style>
+
+<script>
+    document.getElementById("show-all").addEventListener("click", function() {
+  document.querySelectorAll(".facility-card.hidden").forEach(el => {
+    el.classList.remove("hidden");
+  });
+  this.style.display = "none"; // ẩn nút sau khi bấm
+});
+</script>

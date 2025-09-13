@@ -1,0 +1,81 @@
+<div class="container my-5">
+
+  <h2 class="mb-4 text-center fw-bold">Lịch sử đặt sân</h2>
+
+  <div class="table-responsive shadow rounded-3">
+    <table class="table table-hover align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>Mã</th>
+          <th>Tên đặt</th>
+          <th>Ngày</th>
+          <th>Giờ</th>
+          <th>Trạng thái</th>
+          <th>Địa điểm</th>
+          <th>Loại sân</th>
+          <th>Dịch vụ</th>
+          <th>Tổng tiền</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each rows}}
+        <tr>
+          <td class="fw-bold">#{{@index}}</td>
+          <td>{{booking_name}}</td>
+          <td>{{formatDate date}}</td>
+          <td>{{start_time}} - {{end_time}}</td>
+          <td>
+            {{#if (eq status "confirmed")}}
+            <span class="badge bg-success">Đã xác nhận</span>
+            {{else if (eq status "Chưa duyệt")}}
+            <span class="badge bg-warning text-dark">Chờ xử lý</span>
+            {{else}}
+            <span class="badge bg-danger">Đã hủy</span>
+            {{/if}}
+          </td>
+          <td>
+            <a href="/user/viewfield/{{idfacility}}" class="text-decoration-none">
+              <div class="fw-semibold">Sân số {{idfield}}</div>
+              <small class="text-muted">{{facility_location}}</small>
+            </a>
+          </td>
+          <td>
+            {{field_size}}<br>
+            <span class="text-muted fst-italic">{{field_type}}</span>
+          </td>
+          <td>
+            {{#if services}}
+            {{#each (split services ", ")}}
+            <div>- {{this}}</div>
+            {{/each}}
+            {{else}}
+            <span class="text-muted">Không có</span>
+            {{/if}}
+          </td>
+          <td class="fw-bold text-primary">
+            {{total_cost}}.000 VNĐ
+          </td>
+          <td>
+            <form action="/user/findopponent" method="POST" class="d-inline">
+              <input type="hidden" name="idbooking" value="{{idbooking}}">
+              <input type="hidden" name="idfield" value="{{idfield}}">
+              <button type="submit" class="btn btn-sm btn-outline-primary rounded-pill px-3 me-2">
+                Tìm đối thủ
+              </button>
+            </form>
+
+            <form action="/user/booking/{{idbooking}}/cancel" method="POST" class="d-inline">
+              <input type="hidden" name="idbooking" value="{{idbooking}}">
+              <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 me-2">
+                Hủy
+              </button>
+            </form>
+          </td>
+
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

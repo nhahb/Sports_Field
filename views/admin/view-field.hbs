@@ -1,0 +1,89 @@
+<div class="container my-3">
+  <h2 class="mb-4">Thông tin {{facility.name}}</h2>
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <a href="/view/{{facility.idfacility}}">
+            <img src="{{facility.image}}" class="field-image" alt="{{facility.name}}">
+        </a>
+      <p><strong>Địa chỉ:</strong> {{facility.location}}</p>
+      <p><strong>Giới thiệu về sân: </strong> {{facility.description}}</p>
+      <p><strong>Dịch vụ:</strong></p>
+      <ul>
+        {{#each services}}
+          <li>{{this.name}} - {{this.price}} VNĐ</li>
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+
+<h4 class="mb-3">Bố trí sân</h4>
+<div class="field-layout">
+  {{#each fields}}
+    <button class="field {{this.field_type}}" 
+         id="{{this.idfield}}"
+         style="left: {{this.pos_x}}px; top: {{this.pos_y}}px;"
+         type="button" >
+        <span class="field-label">{{this.idfield}}</span>
+    </button>
+  {{/each}}
+</div>
+
+<a href="/admin/addfield/{{facility.idfacility}}" class="btn btn-primary">Thêm sân</a>
+
+<script>
+function makeDraggable(field) {
+  let startX = 0, startY = 0;
+  let initialLeft = parseInt(field.style.left) || 0;
+  let initialTop  = parseInt(field.style.top) || 0;
+
+  let x = initialLeft, y = initialTop;
+
+  field.addEventListener('mousedown', mouseDown);
+
+  function mouseDown(e) {
+    e.preventDefault();
+
+    startX = e.clientX;
+    startY = e.clientY;
+
+    document.addEventListener('mousemove', mouseMove);
+    document.addEventListener('mouseup', mouseUp);
+  }
+
+  function mouseMove(e) {
+    let dx = e.clientX - startX;
+    let dy = e.clientY - startY;
+
+    x += dx;
+    y += dy;
+
+    field.style.left = x + "px";
+    field.style.top  = y + "px";
+
+    startX = e.clientX;
+    startY = e.clientY;
+  }
+
+  function mouseUp() {
+    document.removeEventListener('mousemove', mouseMove);
+    document.removeEventListener('mouseup', mouseUp);
+
+    let id = field.id;
+    let idfacility = "{{idfacility}}";
+    savePosition(id, x, y, idfacility);
+  }
+}
+
+document.querySelectorAll('.field').forEach(makeDraggable); 
+
+function savePosition(id, x, y, idfacility) {
+  fetch('/admin/viewfield/' + idfacility, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ idfield: id, pos_x: x, pos_y: y, idfacility: idfacility })
+  })
+  .then(res => res.json())
+  .then(data => console.log('Saved:', data))
+  .catch(err => console.error('Error:', err));
+}
+</script>

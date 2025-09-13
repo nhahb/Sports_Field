@@ -1,0 +1,90 @@
+<div class="container my-3">
+    <h2 class="mb-4">Thông tin {{facility.name}}</h2>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <a href="/view/{{facility.idfacility}}">
+                <img src="{{facility.image}}" class="field-image" alt="{{facility.name}}">
+            </a>
+            <p><strong>Địa chỉ:</strong> {{facility.location}}</p>
+            <p><strong>Giới thiệu về sân: </strong> {{facility.description}}</p>
+            <p><strong>Dịch vụ:</strong></p>
+            <ul>
+                {{#each services}}
+                <li>{{this.name}} - {{this.price}}.000 VNĐ</li>
+                {{/each}}
+            </ul>
+        </div>
+    </div>
+
+    <h4 class="mb-3">Bố trí sân</h4>
+    <div class="field-layout">
+        {{#each fields}}
+        <button class="field {{this.field_type}}" id="field-{{this.idfield}}" data-id="{{this.idfield}}" type="button"
+            style="left: {{this.pos_x}}px; top: {{this.pos_y}}px;" data-bs-toggle="popover" data-bs-placement="top"
+            title="Sân: {{this.idfield}}"
+            data-bs-content="Loại sân: {{this.size}} | Giá: {{this.price_per_hour}}.000 VNĐ">
+        <span class="field-label">{{this.idfield}}</span>
+        </button>
+        {{/each}}
+    </div>
+    <div id="calendar" style="display:none; margin-top:20px;"></div>
+
+    <a href="/user/booking/{{idfacility}}" class="btn btn-primary">Đặt sân</a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            var calendar;
+            let currentField = null;
+
+            document.querySelectorAll('.field').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const fieldId = this.dataset.id;
+
+                    if (calendarEl.style.display === 'block' && currentField === fieldId) {
+                        calendarEl.style.display = 'none';
+                        if (calendar) {
+                            calendar.destroy();
+                            calendar = null;
+                        }
+                        currentField = null;
+                        return;
+                    }
+
+                    calendarEl.style.display = 'block';
+                    currentField = fieldId;
+
+                    if (calendar) {
+                        calendar.destroy();
+                    }
+
+                    calendar = new FullCalendar.Calendar(calendarEl, {
+                        initialView: 'timeGridWeek',
+                        themeSystem: 'bootstrap5',
+                        headerToolbar: {
+                            left: 'prev,next today',
+                            center: 'title',
+                            right: 'timeGridDay,timeGridWeek,dayGridMonth'
+                        },
+                        eventColor: '#0d6efd',
+                        eventTextColor: '#fff',
+                        slotMinTime: "06:00:00",
+                        slotMaxTime: "24:00:00",
+                        slotDuration: "01:00:00",
+                        contentHeight: "auto",
+                        allDaySlot: false,
+                        events: `/api/bookings?field=${fieldId}`
+                    });
+
+                    calendar.render();
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+            popoverTriggerList.map(function (popoverTriggerEl) {
+                return new bootstrap.Popover(popoverTriggerEl)
+            })
+        })
+    </script>

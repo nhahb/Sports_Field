@@ -1,0 +1,61 @@
+<div class="container mt-4">
+
+  <h2 class="mb-3">Tìm sân ghép</h2>
+
+  {{!-- Nếu chưa có dữ liệu trận đấu --}}
+  {{#if rows.length}}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {{#each rows}}
+        <div class="col">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">
+                <a href="/user/viewfield/{{idfacility}}">
+                Sân số {{idfield}} - {{facility_location}}
+                </a>
+                </h5>
+              <p class="card-text">
+                <strong>Cơ sở:</strong> {{facility_name}} <br>
+                <strong>Ngày:</strong> {{formatDate date}} <br>
+                <strong>Giờ:</strong> {{start_time}}-{{end_time}}<br>
+                <strong>Tiền sân:</strong> {{field_cost}}.000 VNĐ<br>
+                <strong>Trạng thái:</strong> {{match_status}}
+              </p>
+              
+            <form action="/user/findopponent/{{idmatch}}" method="POST" class="d-inline">
+              <input type="hidden" name="idmaker" value="{{idmaker}}">
+              <input type="hidden" name="match_status" value="{{match_status}}">
+              <button type="submit" class="btn btn-sm btn-outline-primary rounded-pill px-3 me-2">
+                Tham gia
+              </button>
+            </form>
+          
+            {{#if (eq ../iduser idopponent)}}
+                <form action="/user/cancelmatch/{{idmatch}}" method="POST" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                    Hủy sân
+                  </button>
+                </form>
+              {{/if}}
+              {{#if (eq ../iduser idmaker)}}
+                <form action="/user/cancelfindmatch/{{idmatch}}" method="POST" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                    Hủy tìm sân
+                  </button>
+                </form>
+              {{/if}}
+
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="alert alert-info text-center">
+      Hiện tại chưa có trận nào được đăng. Hãy là người đầu tiên tạo lời mời đối thủ.
+    </div>
+    <div class="text-center mt-3">
+      <a href="/user/creatematch" class="btn btn-primary">Tạo trận mới</a>
+    </div>
+  {{/if}}
+</div>

@@ -1,0 +1,84 @@
+<title>Đăng ký tài khoản</title>
+
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="card register-card">
+          <div class="card-body p-4 p-md-5">
+            <h2 class="text-center mb-4">Tạo tài khoản mới</h2>
+
+            <form id="registerForm" action="/register" method="POST">
+              <!-- Họ tên -->
+              <div class="mb-3">
+                <label for="name" class="form-label">Họ và tên</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="name" 
+                  name="name" 
+                  required
+                  placeholder="Nguyễn Văn A"
+                >
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input 
+                  type="email" 
+                  class="form-control" 
+                  id="email" 
+                  name="email" 
+                  required
+                  placeholder="email@example.com"
+                >
+              </div>
+
+              <!-- Mật khẩu -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Mật khẩu</label>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="password" 
+                  name="password" 
+                  required
+                  minlength="6"
+                  placeholder="Ít nhất 6 ký tự"
+                >
+                <div class="password-hint mt-1">
+                  Mật khẩu phải chứa ít nhất 6 ký tự
+                </div>
+              </div>
+
+              <!-- Xác nhận mật khẩu -->
+              <div class="mb-4">
+                <label for="passwordConfirm" class="form-label">Nhập lại mật khẩu</label>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="passwordConfirm" 
+                  name="passwordConfirm" 
+                  required
+                  placeholder="Nhập lại mật khẩu"
+                >
+              </div>
+
+              <!-- Nút đăng ký -->
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary py-2">
+                  Đăng ký tài khoản
+                </button>
+              </div>
+
+              <!-- Liên kết đăng nhập -->
+              <div class="text-center mt-3">
+                <p>Đã có tài khoản? <a href="/login">Đăng nhập ngay</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

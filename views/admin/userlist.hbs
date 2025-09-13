@@ -1,0 +1,29 @@
+<div class="row">
+  <div class="col-6">
+    <h1>Danh sách người dùng</h1>
+  </div>
+</div>
+
+<table class="table">
+  <thead class="thead-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Họ và tên</th>
+      <th scope="col" colspan="2">Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+    <tr>
+      <th scope="row">{{this.iduser}}</th>
+      <td>{{this.name}}</td>
+      <td>{{this.email}}</td>
+      <td class="text-end">
+        <a href="/viewroom/{{this.idfield}}" type="button" class="btn btn-light btn-small"><i class="bi bi-eye"></i>
+          Xem</a>
+      </td>
+    </tr>
+    {{/each}}
+
+  </tbody>
+</table>
